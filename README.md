@@ -160,7 +160,9 @@ This library can turn complex, repetitive, structural XSD checks into a single, 
 
 ## Installing
 
-Requires Python 3.10+.
+Requires Python 3.10+. CI runs the unit and integration suites on Python
+3.10, 3.12 and 3.15. Python 3.10 uses pandas 2.x, while Python 3.11 and
+later use pandas 3.x.
 
 ### Install from PyPI
 
@@ -842,7 +844,7 @@ flowchart TD
   A --> C[Lint Code]
 
   B --> B1[Checkout repository]
-  B1 --> B2[Set up Python 3.10]
+  B1 --> B2[Set up Python 3.10, 3.12 or 3.15]
   B2 --> B3[Cache Poetry dependencies]
   B3 --> B4[Install Python packages]
   B4 --> B5[Show Poetry configuration]

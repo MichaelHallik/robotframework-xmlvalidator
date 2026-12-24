@@ -91,11 +91,13 @@ Variables    teardown_vars.py
     ...                an invalid XSD file and verify the informative 
     ...                and structured error message that the library 
     ...                constructs and returns.
-    [Tags]    TODO    Not yet implemented    NYI
     ${invalid_xsd_path} =    Set Variable    ${EXECDIR}/test/_data/integration/TC_05/05_invalid_schema.xsd
     ${status}    ${error}=    Run Keyword And Ignore Error    Import Library    xmlvalidator    ${invalid_xsd_path}    AS    ${TEST NAME}
     Should Be Equal    ${status}    FAIL
-    Should Contain    ${error}    Initializing library 'xmlvalidator' with arguments [ ${EXECDIR}/test/_data/integration/TC_05/05_invalid_schema.xsd ] failed: SystemError: Loading of schema failed: {'ParseError': ParseError('mismatched tag: line 8, column 2')}
+    Should Contain    ${error}    Initializing library 'xmlvalidator'
+    Should Contain    ${error}    SystemError: Loading of schema failed:
+    Should Contain    ${error}    XMLResourceParseError
+    Should Contain    ${error}    mismatched tag: line 8, column 2
 
 06_ImportLibrary_Multiple_XSDs
     [Documentation]    Attempt to import the XmlValidator library with 

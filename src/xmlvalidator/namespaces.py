@@ -118,8 +118,13 @@ def _prepare_schema_namespace_matches(
     Collects and filters schema namespaces used for XML matching.
     """
     target_namespace = xsd_schema.target_namespace
+    # An xs:import without schemaLocation can declare a namespace without
+    # loading a schema. xmlschema 4 records it in imported_namespaces.
+    imported_namespaces: set[str] = set(
+        getattr(xsd_schema, "imported_namespaces", None) or ()
+    )
     imports = getattr(xsd_schema, "imports", None) or {}
-    imported_namespaces = set(imports.keys())
+    imported_namespaces.update(imports)
     declared_namespaces = {
         ns for ns in getattr(xsd_schema, "namespaces", {}).values() if ns
     }

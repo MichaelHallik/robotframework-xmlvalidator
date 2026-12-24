@@ -2,6 +2,24 @@
 
 All notable changes to the project will be documented in this file.
 
+## [Unreleased]
+
+### Added
+
+- Added Python 3.15 support and CI coverage while retaining Python 3.10
+  support. Updated lxml, Robot Framework, pandas and their dependencies.
+
+### Changed
+
+- Upgraded to xmlschema 4 and elementpath 5. Namespace matching still
+  recognizes imports without a schema location. Malformed XSD files now
+  report `XMLResourceParseError` instead of `ParseError`.
+
+### Security
+
+- Updated the development tools Black and Pylint to address
+  CVE-2026-114134 and CVE-2026-114608, respectively.
+
 ## [3.0.0] - 2026-08-15
 
 ### Breaking changes
