@@ -75,12 +75,11 @@ Variables    teardown_vars.py
     ${xml_path}=    Set Variable    ${EXECDIR}/test/_data/integration/TC_17/17_valid_xml.xml
     # Call the keyword and validate errors are caught and reported.
     Import Library    xmlvalidator    AS    ${TEST_NAME}
-    ${result}=    Run Keyword And Expect Error    SystemError: Loading of schema failed: {'ParseError': ParseError('no element found: line 11, column 0')}.    ${TEST_NAME}.Validate Xml Files    ${xml_path}    ${xsd_malformed_1}
-    ${result}=    Run Keyword And Expect Error    SystemError: Loading of schema failed: {'XMLSchemaParseError': XMLSchemaParseError(XMLSchema10(name='17_malformed_2.xsd', namespace=''), "Unexpected child with tag 'xs:invalidTag' at position 2.", <Element '{http://www.w3.org/2001/XMLSchema}schema' at *   ${TEST_NAME}.Validate Xml Files    ${xml_path}    ${xsd_malformed_2}
+    ${xml_validator} =    Get Library Instance    ${TEST NAME}
+    Run Keyword And Expect Error    SystemError: Loading of schema failed: *XMLResourceParseError*no element found: line 11, column 0*    ${TEST_NAME}.Validate Xml Files    ${xml_path}    ${xsd_malformed_1}
+    Run Keyword And Expect Error    SystemError: Loading of schema failed: *XMLSchemaParseError*Unexpected child with tag 'xs:invalidTag' at position 2*    ${TEST_NAME}.Validate Xml Files    ${xml_path}    ${xsd_malformed_2}
     # Teardown (and validate schema attribute is None).
-    ${xml_validator} =    Get Library Instance    ${TEST NAME}
     Should Be Equal    ${xml_validator.schema}    ${None}
-    ${xml_validator} =    Get Library Instance    ${TEST NAME}
     [Teardown]    Default Test Case Teardown    ${None}    ${DELETE_CSV}    ${xml_validator}    ${TEST NAME}
 
 18_Validate_Non_Existing_XSD

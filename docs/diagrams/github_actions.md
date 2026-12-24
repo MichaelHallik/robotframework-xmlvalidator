@@ -8,7 +8,7 @@ flowchart TD
   subgraph StepGroup [ ]
     direction TB
     C[Checkout Repository]
-    C --> D[Set Up Python]
+    C --> D[Set up Python 3.10, 3.12 or 3.15]
     D --> E[Cache Poetry Dependencies]
     E --> F[Install Python Packages]
     F --> G[Show Poetry Configuration]
